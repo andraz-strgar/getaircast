@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SUPPORT_EMAIL } from "./config";
+import { PRIVACY_EMAIL, SUPPORT_EMAIL } from "./config";
 
 const FEATURES = [
   {
@@ -27,19 +27,15 @@ const FEATURES = [
 const PRIVACY_SECTIONS = [
   {
     title: "What AirCast collects",
-    body: "Say here what the app collects, if anything.",
+    body: "Nothing. There are no accounts, no analytics and no ads. We never see what you play or which speakers you use.",
   },
   {
     title: "What stays on your Mac",
-    body: "Say here what never leaves the computer.",
+    body: 'AirCast picks up the sound your Mac is playing and sends it to the speakers you switch on, over your own network. The audio is never recorded, saved or sent to us. macOS asks you to allow "Screen & System Audio Recording" for this. AirCast uses it for sound only and never captures your screen. Your settings are stored on your Mac. To show album art, AirCast may fetch cover images from YouTube or the webpage you\'re playing from.',
   },
   {
     title: "This website",
-    body: "Say here whether the site uses cookies or analytics.",
-  },
-  {
-    title: "Contact",
-    body: "Add an email address for privacy questions.",
+    body: "No cookies and no trackers. Our hosting provider keeps standard server logs, such as IP addresses, for security.",
   },
 ] as const;
 
@@ -102,15 +98,22 @@ export function PrivacyContent() {
   return (
     <div className="info-content">
       <h3 className="info-heading">PRIVACY</h3>
-      <p className="privacy-note">
-        Placeholder text. Replace with your real privacy details before launch.
-      </p>
       {PRIVACY_SECTIONS.map((section) => (
         <section className="privacy-section" key={section.title}>
           <h4>{section.title}</h4>
           <p>{section.body}</p>
         </section>
       ))}
+      <section className="privacy-section">
+        <h4>Contact</h4>
+        <p>
+          Questions about privacy? Write to{" "}
+          <a className="privacy-link" href={`mailto:${PRIVACY_EMAIL}`}>
+            {PRIVACY_EMAIL}
+          </a>
+          .
+        </p>
+      </section>
     </div>
   );
 }

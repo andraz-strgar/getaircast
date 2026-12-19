@@ -807,15 +807,22 @@ p {
 
 .desktop-window {
   position: absolute;
+  display: flex;
+  flex-direction: column;
   border-radius: 28px;
   overflow: hidden;
   max-height: calc(100vh - 76px);
+}
+
+.desktop-window.is-info-window {
+  max-height: min(560px, calc(100vh - 96px));
 }
 
 .window-titlebar {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
   padding: 16px 18px 10px;
   cursor: grab;
   user-select: none;
@@ -934,8 +941,10 @@ p {
 }
 
 .desktop-window .info-content {
-  max-height: calc(100vh - 113px);
-  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .info-heading {
@@ -1036,6 +1045,18 @@ p {
   flex-direction: column;
   gap: 4px;
   width: 100%;
+}
+
+.privacy-link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: #ffffff80;
+  transition: text-decoration-color 150ms ease;
+}
+
+.privacy-link:hover {
+  text-decoration-color: #fff;
 }
 
 .faq-list {
@@ -1512,10 +1533,11 @@ p {
   left: 0;
   right: 0;
   bottom: 0;
-  max-height: min(88vh, 760px);
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: min(85dvh, 720px);
+  overflow: hidden;
   border-radius: 28px 28px 0 0;
-  padding: 18px 22px 28px;
   animation: sheet-up 280ms ease;
 }
 
@@ -1535,7 +1557,8 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  flex: 0 0 auto;
+  padding: 18px 22px 14px;
 }
 
 .sheet-header h2 {
@@ -1555,6 +1578,11 @@ p {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 22px 28px;
   font-size: 16px;
   line-height: 1.5;
   color: #ffffffd9;

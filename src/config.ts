@@ -5,6 +5,9 @@ export const DOWNLOAD_URL: string = "";
 // Placeholder support address. Replace with the real inbox before launch.
 export const SUPPORT_EMAIL = "support@aircast.example";
 
+// Placeholder privacy address. Replace with the real inbox before launch.
+export const PRIVACY_EMAIL = "privacy@getaircast.com";
+
 export function triggerDownload() {
   if (!DOWNLOAD_URL || DOWNLOAD_URL.startsWith("#")) {
     return false;

@@ -30,7 +30,7 @@ const WINDOW_MARGIN = 24;
 const WINDOW_FALLBACK_HEIGHT: Record<WindowId, number> = {
   readme: 400,
   features: 500,
-  privacy: 460,
+  privacy: 560,
   support: 430,
   install: 330,
 };
@@ -742,7 +742,7 @@ export default function App() {
             ref={(node) => {
               windowNodes.current[item.id] = node;
             }}
-            className="desktop-window glass-panel"
+            className={`desktop-window glass-panel${item.id === "features" || item.id === "privacy" || item.id === "support" ? " is-info-window" : ""}`}
             style={style}
             aria-labelledby={`${item.id}-title`}
             onPointerDown={() => bringToFront(item.id)}
