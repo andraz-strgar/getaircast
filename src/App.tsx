@@ -221,7 +221,6 @@ function DesktopIcon({
   onOpen: (id: IconId) => void;
   children: ReactNode;
 }) {
-  const coarse = useMediaQuery("(pointer: coarse)");
 
   return (
     <button
@@ -229,9 +228,8 @@ function DesktopIcon({
       className={selected ? "desktop-icon is-selected" : "desktop-icon"}
       onClick={() => {
         onSelect(id);
-        if (coarse) onOpen(id);
+        onOpen(id);
       }}
-      onDoubleClick={() => onOpen(id)}
       onKeyDown={(event) => {
         if (event.key === "Enter") {
           event.preventDefault();
