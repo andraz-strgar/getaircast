@@ -9,16 +9,28 @@ export default function AudioWave({ paused = false }: { paused?: boolean }) {
       {HEIGHTS.map((height, i) => (
         <span
           key={i}
-          className="audio-wave-bar"
+          className="audio-wave-slot"
           style={
             {
-              height: `${height}px`,
-              "--dur": `${1.6 + ((i * 37) % 11) / 10}s`,
-              "--delay": `${-((i * 53) % 17) / 10}s`,
-              "--low": (0.6 + ((i * 29) % 7) / 25).toFixed(2),
+              "--drop-dur": `${(0.85 + ((i * 41) % 24) / 20).toFixed(2)}s`,
+              "--drop-delay": `${((i * 67) % 27) * 10}ms`,
+              "--rise-dur": `${(0.6 + ((i * 31) % 16) / 20).toFixed(2)}s`,
+              "--rise-delay": `${((i * 43) % 19) * 10}ms`,
             } as React.CSSProperties
           }
-        />
+        >
+          <span
+            className="audio-wave-bar"
+            style={
+              {
+                height: `${height}px`,
+                "--dur": `${1.6 + ((i * 37) % 11) / 10}s`,
+                "--delay": `${-((i * 53) % 17) / 10}s`,
+                "--low": (0.6 + ((i * 29) % 7) / 25).toFixed(2),
+              } as React.CSSProperties
+            }
+          />
+        </span>
       ))}
     </div>
   );
