@@ -3,7 +3,7 @@ export const DOWNLOAD_URL: string =
   "https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg";
 
 // Placeholder support address. Replace with the real inbox before launch.
-export const SUPPORT_EMAIL = "support@aircast.example";
+export const SUPPORT_EMAIL = "support@getaircast.com";
 
 // Placeholder privacy address. Replace with the real inbox before launch.
 export const PRIVACY_EMAIL = "privacy@getaircast.com";
