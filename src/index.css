@@ -186,7 +186,10 @@ p {
   width: 20px;
   height: 20px;
   border-radius: 5px;
-  background: #fff;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  overflow: visible;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -199,6 +202,13 @@ p {
 
 .menu-app-icon:active {
   transform: scale(0.94);
+}
+
+.menu-app-icon-img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  pointer-events: none;
 }
 
 .menu-bars {

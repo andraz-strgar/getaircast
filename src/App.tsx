@@ -159,12 +159,15 @@ function AppIcon({ size }: { size: number }) {
 
 function MenuBars() {
   return (
-    <span className="menu-bars" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-      <span />
-    </span>
+    <img
+      className="menu-app-icon-img"
+      src="/assets/aircast-app-icon.png"
+      width={20}
+      height={20}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }
 
