@@ -46,19 +46,19 @@ const PRIVACY_SECTIONS = [
 const SUPPORT_QUESTIONS = [
   {
     question: "A speaker doesn’t show up",
-    answer: "Placeholder answer. Replace before launch.",
+    answer: "Make sure your Mac and speaker are on the same Wi-Fi network, and allow AirCast in System Settings → Privacy & Security → Local Network. If it still doesn't appear, wake the speaker or quit and reopen AirCast from the menu bar.",
   },
   {
     question: "The rooms are out of sync",
-    answer: "Placeholder answer. Replace before launch.",
+    answer: "Open AirCast Settings and make sure Keep speakers in sync is turned on — it aligns your Mac and AirPlay rooms with a short delay so everything plays together. If a speaker drifts after a Wi-Fi hiccup, toggle it off and back on to resync.",
   },
   {
     question: "Which Macs does it work on?",
-    answer: "Placeholder answer. Replace before launch.",
+    answer: "AirCast runs on Apple Silicon Macs (M1 and newer) with macOS 15 or later, and works with AirPlay and AirPlay 2 speakers like HomePod, Sonos, Apple TV, and AirPlay-compatible receivers.",
   },
   {
     question: "How do I remove AirCast?",
-    answer: "Placeholder answer. Replace before launch.",
+    answer: "Quit AirCast from the menu bar and drag AirCast from your Applications folder to the Trash. No background services or helpers are left behind.",
   },
 ] as const;
 
