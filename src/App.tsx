@@ -332,6 +332,7 @@ export default function App() {
   const mobile = useMediaQuery("(max-width: 899px)");
   const [clock, setClock] = useState(() => formatClock(new Date()));
   const [dropdownOpen, setDropdownOpen] = useState(true);
+  const [playing, setPlaying] = useState(true);
   const [selectedIcon, setSelectedIcon] = useState<string>("readme");
   const [folders, setFolders] = useState<SpawnedFolder[]>([]);
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
@@ -655,7 +656,7 @@ export default function App() {
           </section>
 
           <div className="mobile-preview">
-            <Dropdown />
+            <Dropdown playing={playing} onPlayingChange={setPlaying} />
           </div>
 
           <nav className="mobile-dock glass-panel" aria-label="Desktop icons">
@@ -756,7 +757,7 @@ export default function App() {
         <img src="/assets/clouds-wallpaper.webp" alt="" />
       </div>
 
-      <AudioWave />
+      <AudioWave paused={!playing} />
 
       <header className="menubar">
         <nav className="menubar-left" aria-label="Primary">
@@ -886,7 +887,11 @@ export default function App() {
 
       {dropdownOpen ? (
         <div className="dropdown-anchor">
-          <Dropdown onQuit={() => setDropdownOpen(false)} />
+          <Dropdown
+            onQuit={() => setDropdownOpen(false)}
+            playing={playing}
+            onPlayingChange={setPlaying}
+          />
         </div>
       ) : null}
 

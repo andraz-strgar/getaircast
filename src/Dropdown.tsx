@@ -138,14 +138,22 @@ function subtitle(speaker: Speaker, sync: boolean) {
 
 type DropdownProps = {
   onQuit?: () => void;
+  playing?: boolean;
+  onPlayingChange?: (playing: boolean) => void;
 };
 
-export function Dropdown({ onQuit }: DropdownProps) {
+export function Dropdown({ onQuit, playing: playingProp, onPlayingChange }: DropdownProps) {
   const compact = useCompactPreview();
   const icons = previewIcons(compact);
   const [showsSettings, setShowsSettings] = useState(false);
   const [updateMessage, setUpdateMessage] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(true);
+  const [localPlaying, setLocalPlaying] = useState(true);
+  const playing = playingProp ?? localPlaying;
+  const setPlaying = (update: (current: boolean) => boolean) => {
+    const next = update(playing);
+    setLocalPlaying(next);
+    onPlayingChange?.(next);
+  };
   const [elapsed, setElapsed] = useState(INITIAL_ELAPSED);
   const [master, setMaster] = useState(62);
   const [sync, setSync] = useState(true);

@@ -1805,7 +1805,18 @@ p {
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
-  animation: audio-wave-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: audio-wave-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Paused playback: freeze the bars and settle the whole wave down to a calm resting height */
+.audio-wave.is-paused {
+  transform: scaleY(0.28);
+}
+
+.audio-wave.is-paused .audio-wave-bar {
+  animation-play-state: paused;
 }
 
 .audio-wave-bar {
