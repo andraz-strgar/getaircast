@@ -727,7 +727,7 @@ export default function App() {
 
       {dropdownOpen ? (
         <div className="dropdown-anchor">
-          <Dropdown />
+          <Dropdown onQuit={() => setDropdownOpen(false)} />
         </div>
       ) : null}
 
