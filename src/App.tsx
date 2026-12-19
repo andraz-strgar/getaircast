@@ -524,13 +524,17 @@ export default function App() {
           <img src="/assets/clouds-wallpaper.webp" alt="" />
         </div>
 
+        <header className="mobile-topbar">
+          <p className="mobile-brand">AirCast</p>
+          <svg className="mobile-topbar-icon" width={19.83} height={20} viewBox="0 0 19.83 20" fill="#ffffff" aria-hidden="true" focusable="false">
+            <rect x="0" y="6.09" width="3.13" height="7.826" rx="1.565" />
+            <rect x="5.57" y="3.04" width="3.13" height="13.913" rx="1.565" />
+            <rect x="11.13" y="0" width="3.13" height="20" rx="1.565" />
+            <rect x="16.7" y="4.35" width="3.13" height="11.304" rx="1.565" />
+          </svg>
+        </header>
+
         <main className="mobile-main">
-          <header className="mobile-topbar">
-            <p className="mobile-brand">AirCast</p>
-            <span className="menu-app-icon">
-              <MenuBars />
-            </span>
-          </header>
 
           <section className="mobile-hero glass-panel">
             <h1>

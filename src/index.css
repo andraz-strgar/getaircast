@@ -1520,19 +1520,32 @@ p {
 }
 
 .mobile-topbar {
-  position: relative;
-  z-index: 2;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 6px 6px;
+  height: 28px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  background: #0000001f;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.mobile-topbar-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 .mobile-brand {
-  font-size: 15px;
+  margin: 0;
+  font-size: 13px;
   font-weight: 700;
   line-height: normal;
   color: #fff;
+  white-space: nowrap;
 }
 
 .mobile-main {
