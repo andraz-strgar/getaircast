@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { Dropdown } from "./Dropdown";
+import { GlassIcon } from "./GlassIcon";
 import { FeaturesContent, PrivacyContent, SupportContent } from "./InfoWindows";
 import { triggerDownload } from "./config";
 
@@ -176,52 +177,19 @@ function MenuBars() {
   );
 }
 
-function DocGlyph() {
-  return (
-    <span className="doc-glyph" aria-hidden="true">
-      <span className="doc-page" />
-      <span className="doc-line" />
-      <span className="doc-line" />
-      <span className="doc-line short" />
-    </span>
-  );
-}
-
-function FolderGlyph() {
-  return (
-    <span className="folder-glyph" aria-hidden="true">
-      <span className="folder-tab" />
-      <span className="folder-body" />
-    </span>
-  );
-}
-
-function DmgGlyph() {
-  return (
-    <span className="dmg-glyph" aria-hidden="true">
-      <span className="dmg-body" />
-      <span className="dmg-slot" />
-      <span className="dmg-led" />
-    </span>
-  );
-}
-
 function DesktopIcon({
   id,
   label,
   selected,
   onSelect,
   onOpen,
-  children,
 }: {
   id: IconId;
   label: string;
   selected: boolean;
   onSelect: (id: IconId) => void;
   onOpen: (id: IconId) => void;
-  children: ReactNode;
 }) {
-
   return (
     <button
       type="button"
@@ -237,7 +205,7 @@ function DesktopIcon({
         }
       }}
     >
-      <span className="icon-tile">{children}</span>
+      <GlassIcon kind={id} />
       <span className="icon-label">{label}</span>
     </button>
   );
@@ -312,10 +280,7 @@ function InstallStage({ playKey }: { playKey: number }) {
       </div>
       <img className="install-arrow" src="/assets/60ccbec4d7e51ab3.svg" width={60} height={12} alt="" />
       <div className="install-folder">
-        <div className="applications-folder" aria-hidden="true">
-          <span className="folder-tab" />
-          <span className="folder-body" />
-        </div>
+        <GlassIcon kind="features" size={96} />
         <p>Applications</p>
       </div>
     </div>
@@ -566,19 +531,19 @@ export default function App() {
           <nav className="mobile-dock glass-panel" aria-label="Desktop icons">
             {(
               [
-                ["readme", "Read me", <DocGlyph key="readme" />],
-                ["features", "Features", <FolderGlyph key="features" />],
-                ["privacy", "Privacy", <DocGlyph key="privacy" />],
-                ["support", "Support", <DocGlyph key="support" />],
+                ["readme", "Read me"],
+                ["features", "Features"],
+                ["privacy", "Privacy"],
+                ["support", "Support"],
               ] as const
-            ).map(([id, label, glyph]) => (
+            ).map(([id, label]) => (
               <button
                 key={id}
                 type="button"
                 className="desktop-icon"
                 onClick={() => setSheet(id)}
               >
-                <span className="icon-tile">{glyph}</span>
+                <GlassIcon kind={id} />
                 <span className="icon-label">{label}</span>
               </button>
             ))}
@@ -681,45 +646,35 @@ export default function App() {
           selected={selectedIcon === "readme"}
           onSelect={setSelectedIcon}
           onOpen={openIcon}
-        >
-          <DocGlyph />
-        </DesktopIcon>
+        />
         <DesktopIcon
           id="features"
           label="Features"
           selected={selectedIcon === "features"}
           onSelect={setSelectedIcon}
           onOpen={openIcon}
-        >
-          <FolderGlyph />
-        </DesktopIcon>
+        />
         <DesktopIcon
           id="privacy"
           label="Privacy"
           selected={selectedIcon === "privacy"}
           onSelect={setSelectedIcon}
           onOpen={openIcon}
-        >
-          <DocGlyph />
-        </DesktopIcon>
+        />
         <DesktopIcon
           id="support"
           label="Support"
           selected={selectedIcon === "support"}
           onSelect={setSelectedIcon}
           onOpen={openIcon}
-        >
-          <DocGlyph />
-        </DesktopIcon>
+        />
         <DesktopIcon
           id="dmg"
           label="AirCast.dmg"
           selected={selectedIcon === "dmg"}
           onSelect={setSelectedIcon}
           onOpen={openIcon}
-        >
-          <DmgGlyph />
-        </DesktopIcon>
+        />
       </div>
 
       {dropdownOpen ? (
