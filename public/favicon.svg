@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="body" x1="48" y1="0" x2="48" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#333338"/>
+      <stop offset="1" stop-color="#17171a"/>
+    </linearGradient>
+    <linearGradient id="groove" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#141417"/>
+      <stop offset="1" stop-color="#212125"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3.375" stdDeviation="4.5" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="96" height="96" rx="21.475" fill="url(#body)" filter="url(#drop)"/>
+  <rect x="23.33" y="38.4" width="7.872" height="19.2" rx="3.936" fill="url(#groove)"/>
+  <rect x="37.15" y="30.72" width="7.872" height="34.56" rx="3.936" fill="url(#groove)"/>
+  <rect x="50.98" y="23.04" width="7.872" height="49.92" rx="3.936" fill="url(#groove)"/>
+  <rect x="64.8" y="33.6" width="7.872" height="28.8" rx="3.936" fill="url(#groove)"/>
+</svg>

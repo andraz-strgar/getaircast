@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="12" viewBox="0 0 60 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Arrow">
+<circle id="Ellipse" cx="3" cy="6" r="3" fill="white" fill-opacity="0.25"/>
+<circle id="Ellipse_2" cx="15" cy="6" r="3" fill="white" fill-opacity="0.45"/>
+<circle id="Ellipse_3" cx="27" cy="6" r="3" fill="white" fill-opacity="0.65"/>
+<circle id="Ellipse_4" cx="39" cy="6" r="3" fill="white" fill-opacity="0.85"/>
+<path id="Polygon" d="M60 6L51 11.1962V0.803848L60 6Z" fill="white" fill-opacity="0.95"/>
+</g>
+</svg>

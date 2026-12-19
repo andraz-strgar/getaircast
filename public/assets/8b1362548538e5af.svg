@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="220" height="12" viewBox="0 0 220 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slider" opacity="0.45">
+<rect id="Track" y="4" width="220" height="4" rx="2" fill="white" fill-opacity="0.2"/>
+<rect id="Fill" y="4" width="136.4" height="4" rx="2" fill="white" fill-opacity="0.8"/>
+</g>
+</svg>
