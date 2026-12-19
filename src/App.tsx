@@ -1,3 +1,4 @@
+import AudioWave from "./AudioWave";
 import {
   useEffect,
   useLayoutEffect,
@@ -646,6 +647,8 @@ export default function App() {
       <div className="wallpaper" aria-hidden="true">
         <img src="/assets/clouds-wallpaper.webp" alt="" />
       </div>
+
+      <AudioWave />
 
       <header className="menubar">
         <nav className="menubar-left" aria-label="Primary">
