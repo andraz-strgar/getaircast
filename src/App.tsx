@@ -724,13 +724,13 @@ export default function App() {
         </div>
       ) : null}
 
-      {openWindows.map((item) => {
+      {openWindows.map((item, rank) => {
         const meta = WINDOW_META[item.id];
         const style: CSSProperties = {
           left: item.x,
           top: item.y,
           width: meta.width,
-          zIndex: item.z,
+          zIndex: 20 + rank, // windows stay in 20..~25, always below popover (9000) and menubar (9500)
         };
         return (
           <section

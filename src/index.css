@@ -136,7 +136,7 @@ p {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 60;
+  z-index: 9500;
   height: var(--menu-h);
   padding: 0 16px;
   display: flex;
@@ -432,7 +432,7 @@ p {
   position: absolute;
   top: 36px;
   right: 38px;
-  z-index: 12;
+  z-index: 9000;
   width: 400px;
 }
 
@@ -1818,7 +1818,7 @@ p {
 .sheet-layer {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 9600;
 }
 
 .sheet-backdrop {
