@@ -1806,13 +1806,22 @@ p {
   pointer-events: none;
   z-index: 1;
   transform-origin: 50% 100%;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    visibility 0s linear 0s;
   animation: audio-wave-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-/* Paused playback: freeze the bars and settle the whole wave down to a calm resting height */
+/* Paused playback: freeze the bars and slide the whole wave fully off the bottom edge */
 .audio-wave.is-paused {
-  transform: scaleY(0.28);
+  transform: translateY(110%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    visibility 0s linear 0.7s;
 }
 
 .audio-wave.is-paused .audio-wave-bar {
