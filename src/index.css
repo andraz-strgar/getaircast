@@ -2160,10 +2160,10 @@ p {
 /* Global text selection — matches AirCast switch green */
 ::selection {
   background: #00dc04;
-  color: #000000;
+  color: #ffffff;
 }
 
 ::-moz-selection {
   background: #00dc04;
-  color: #000000;
+  color: #ffffff;
 }
