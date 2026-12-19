@@ -274,11 +274,40 @@ p {
   display: block;
   flex: 0 0 auto;
   background: rgba(255, 255, 255, 0.1);
+  border-radius: 25%;
   corner-shape: superellipse(1.6);
   box-shadow:
     inset 1px 1px 2.5px rgba(255, 255, 255, 0.14),
     inset -1px -1px 2.5px rgba(255, 255, 255, 0.08);
   transition: background-color 150ms ease;
+}
+
+.glass-icon-tile::before {
+  /* Directional -45deg specular rim on the exact same geometry as the tile */
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.54) 16%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0.08) 58%,
+    rgba(255, 255, 255, 0.48) 84%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .glass-icon-svg {

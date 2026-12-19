@@ -2,13 +2,6 @@ import { useId } from "react";
 
 export type GlassIconKind = "readme" | "features" | "privacy" | "support" | "dmg";
 
-// Exact Figma cornerSmoothing=0.6 continuous squircle (r=16 on 64x64, r=0.25 normalized)
-const SQUIRCLE_CLIP_NORM =
-  "M 0.6 0 C 0.74 0, 0.81 0, 0.8635 0.0272 A 0.25 0.25 0 0 1 0.9728 0.1365 C 1 0.19, 1 0.26, 1 0.4 L 1 0.6 C 1 0.74, 1 0.81, 0.9728 0.8635 A 0.25 0.25 0 0 1 0.8635 0.9728 C 0.81 1, 0.74 1, 0.6 1 L 0.4 1 C 0.26 1, 0.19 1, 0.1365 0.9728 A 0.25 0.25 0 0 1 0.0272 0.8635 C 0 0.81, 0 0.74, 0 0.6 L 0 0.4 C 0 0.26, 0 0.19, 0.0272 0.1365 A 0.25 0.25 0 0 1 0.1365 0.0272 C 0.19 0, 0.26 0, 0.4 0 Z";
-
-const SQUIRCLE_RIM_64 =
-  "M 38.7 0.5 C 47.3808 0.5, 51.7212 0.5, 55.0369 2.1894 A 15.5 15.5 0 0 1 61.8106 8.9631 C 63.5 12.2788, 63.5 16.6192, 63.5 25.3 L 63.5 38.7 C 63.5 47.3808, 63.5 51.7212, 61.8106 55.0369 A 15.5 15.5 0 0 1 55.0369 61.8106 C 51.7212 63.5, 47.3808 63.5, 38.7 63.5 L 25.3 63.5 C 16.6192 63.5, 12.2788 63.5, 8.9631 61.8106 A 15.5 15.5 0 0 1 2.1894 55.0369 C 0.5 51.7212, 0.5 47.3808, 0.5 38.7 L 0.5 25.3 C 0.5 16.6192, 0.5 12.2788, 2.1894 8.9631 A 15.5 15.5 0 0 1 8.9631 2.1894 C 12.2788 0.5, 16.6192 0.5, 25.3 0.5 Z";
-
 const SHIELD_PATH =
   "M32 24C30 25.4 27.4 26 25 26V32C25 36 28.2 38.6 32 40C35.8 38.6 39 36 39 32V26C36.6 26 34 25.4 32 24Z";
 
@@ -26,8 +19,6 @@ export function GlassIcon({
   size?: number;
 }) {
   const uid = useId().replace(/:/g, "");
-  const clipId = `gi-clip-${uid}`;
-  const rimId = `gi-rim-${uid}`;
   const shadowId = `gi-sh-${uid}`;
   const gradAId = `gi-ga-${uid}`;
   const gradBId = `gi-gb-${uid}`;
@@ -41,8 +32,6 @@ export function GlassIcon({
       style={{
         width: size,
         height: size,
-        borderRadius: size * 0.25,
-        clipPath: `url(#${clipId})`,
         WebkitBackdropFilter: `blur(${blurPx}px) saturate(118%) brightness(1.03)`,
         backdropFilter: `blur(${blurPx}px) saturate(118%) brightness(1.03)`,
       }}
@@ -56,26 +45,6 @@ export function GlassIcon({
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
-            <path d={SQUIRCLE_CLIP_NORM} />
-          </clipPath>
-
-          <linearGradient
-            id={rimId}
-            x1="0"
-            y1="0"
-            x2="64"
-            y2="64"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="white" stopOpacity="0.92" />
-            <stop offset="16%" stopColor="white" stopOpacity="0.54" />
-            <stop offset="42%" stopColor="white" stopOpacity="0.08" />
-            <stop offset="58%" stopColor="white" stopOpacity="0.08" />
-            <stop offset="84%" stopColor="white" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="white" stopOpacity="0.88" />
-          </linearGradient>
-
           <filter
             id={shadowId}
             x="4"
@@ -163,14 +132,6 @@ export function GlassIcon({
             </linearGradient>
           )}
         </defs>
-
-        {/* Directional -45° glass specular rim following exact iOS 60% squircle */}
-        <path
-          d={SQUIRCLE_RIM_64}
-          stroke={`url(#${rimId})`}
-          strokeWidth={1}
-          vectorEffect="non-scaling-stroke"
-        />
 
         {kind === "readme" ? (
           <>
