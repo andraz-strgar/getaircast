@@ -527,7 +527,7 @@ export default function App() {
     return (
       <div className="page mobile-page">
         <div className="wallpaper" aria-hidden="true">
-          <img src="/assets/desert-wallpaper.webp" alt="" />
+          <img src="/assets/clouds-wallpaper.webp" alt="" />
         </div>
 
         <main className="mobile-main">
@@ -644,7 +644,7 @@ export default function App() {
   return (
     <div className="page desktop-page">
       <div className="wallpaper" aria-hidden="true">
-        <img src="/assets/desert-wallpaper.webp" alt="" />
+        <img src="/assets/clouds-wallpaper.webp" alt="" />
       </div>
 
       <header className="menubar">
