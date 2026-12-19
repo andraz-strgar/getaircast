@@ -28,7 +28,7 @@ body,
 
 body {
   font-family: Inter, sans-serif;
-  background: #c9844a;
+  background-color: #b6a9c2;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
@@ -71,6 +71,7 @@ p {
 }
 
 .wallpaper {
+  background: linear-gradient(180deg, #8f9cce 0%, #c8b1be 55%, #ccadba 100%) #b6a9c2;
   position: fixed;
   inset: 0;
   overflow: hidden;
