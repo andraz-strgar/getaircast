@@ -1,6 +1,6 @@
-// Placeholder until a hosted AirCast .dmg URL is available.
-// Set this to the real download URL when it exists. Leave empty to skip the file download.
-export const DOWNLOAD_URL: string = "";
+// Always points at the newest GitHub Release asset.
+export const DOWNLOAD_URL: string =
+  "https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg";
 
 // Placeholder support address. Replace with the real inbox before launch.
 export const SUPPORT_EMAIL = "support@aircast.example";
