@@ -2156,3 +2156,14 @@ p {
   line-height: 23px;
   color: var(--text-soft);
 }
+
+/* Global text selection — matches AirCast switch green */
+::selection {
+  background: #00dc04;
+  color: #000000;
+}
+
+::-moz-selection {
+  background: #00dc04;
+  color: #000000;
+}
