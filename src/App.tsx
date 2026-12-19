@@ -337,6 +337,9 @@ export default function App() {
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
   const [menuCopied, setMenuCopied] = useState(false);
   const menuCopyTimer = useRef<number | null>(null);
+  const folderDrag = useRef<{ id: string; startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(null);
+  const suppressFolderClick = useRef(false);
+  const [draggingFolder, setDraggingFolder] = useState<string | null>(null);
   const [windows, setWindows] = useState<WindowState[]>([
     { id: "readme", open: true, x: 190, y: 84, z: 20 },
     { id: "features", open: false, x: 220, y: 120, z: 20 },
@@ -825,12 +828,46 @@ export default function App() {
           key={folder.id}
           type="button"
           className={
-            selectedIcon === folder.id
-              ? "desktop-icon desktop-folder-icon is-selected"
-              : "desktop-icon desktop-folder-icon"
+            "desktop-icon desktop-folder-icon" +
+            (selectedIcon === folder.id ? " is-selected" : "") +
+            (draggingFolder === folder.id ? " is-dragging" : "")
           }
           style={{ left: folder.x, top: folder.y }}
+          onPointerDown={(event) => {
+            if (event.button !== 0) return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            folderDrag.current = { id: folder.id, startX: event.clientX, startY: event.clientY, originX: folder.x, originY: folder.y, moved: false };
+          }}
+          onPointerMove={(event) => {
+            const d = folderDrag.current;
+            if (!d || d.id !== folder.id) return;
+            const dx = event.clientX - d.startX;
+            const dy = event.clientY - d.startY;
+            if (!d.moved) {
+              if (Math.hypot(dx, dy) < 5) return;
+              d.moved = true;
+              setDraggingFolder(folder.id);
+              setSelectedIcon(folder.id);
+              setFolders((prev) => [...prev.filter((f) => f.id !== folder.id), ...prev.filter((f) => f.id === folder.id)]);
+            }
+            const next = clampFolderPosition(d.originX + dx, d.originY + dy, window.innerWidth, window.innerHeight);
+            setFolders((prev) => prev.map((f) => (f.id === folder.id ? { ...f, x: next.x, y: next.y } : f)));
+          }}
+          onPointerUp={() => {
+            const d = folderDrag.current;
+            if (d && d.moved) suppressFolderClick.current = true;
+            folderDrag.current = null;
+            setDraggingFolder(null);
+          }}
+          onPointerCancel={() => {
+            folderDrag.current = null;
+            setDraggingFolder(null);
+          }}
           onClick={() => {
+            if (suppressFolderClick.current) {
+              suppressFolderClick.current = false;
+              return;
+            }
             setSelectedIcon(folder.id);
             openWindow("folder");
           }}
