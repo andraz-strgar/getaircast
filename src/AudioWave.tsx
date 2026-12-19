@@ -1,23 +1,21 @@
-// Figma node 48:279 "Audio wave" — desktop-only animated equalizer at the bottom edge.
-// Each entry: [fill alpha 0-255, bar height px]. Bars are centred on the viewport's bottom edge
-// (as in the design), so only their upper halves are visible.
-const BARS: ReadonlyArray<readonly [number, number]> = [[79,243],[94,354],[97,377],[87,305],[71,167],[66,126],[82,246],[87,297],[84,274],[74,197],[64,99],[66,121],[71,171],[74,181],[71,159],[66,119],[59,71],[64,112],[69,145],[71,161],[69,150],[64,112],[61,84],[69,149],[74,199],[77,213],[74,182],[64,110],[66,117],[74,197],[79,240],[79,231],[71,173],[61,85],[69,139],[74,200],[77,216],[74,188],[66,129],[61,76],[66,130],[69,159],[69,157],[66,132],[61,94],[61,85],[66,120],[69,144],[69,149],[66,131],[61,87],[64,114],[74,182],[79,230],[79,234],[71,179],[59,72],[74,195],[87,305],[94,351],[89,309],[74,188],[64,111],[82,259],[92,344],[92,341],[82,257],[66,129],[66,135],[77,221],[82,247],[77,218],[69,153],[61,80],[66,119],[69,159],[71,171],[69,157],[66,118],[61,76]];
+// Figma node 67:69 "Audio wave" — 120 glass bars (4px wide, 12px pitch, 2px radius) in a 1440×378 frame
+// whose vertical centre sits 1px above the viewport's bottom edge... bars are centred in the frame, so the
+// frame overhangs the bottom edge by 188px and only the upper part of each bar is visible (as in the design).
+const HEIGHTS: ReadonlyArray<number> = [102,186,106,154,134,144,162,110,128,152,206,188,108,212,188,142,202,140,166,126,176,150,160,132,102,122,138,90,108,132,180,158,126,138,126,152,178,176,150,166,156,172,146,132,152,154,124,132,108,102,110,96,142,126,118,160,136,122,140,138,150,154,246,172,194,204,276,242,266,264,270,286,240,214,226,264,198,248,174,144,206,160,112,124,98,120,128,118,128,170,166,130,166,188,202,210,228,196,198,226,218,254,210,210,224,238,200,204,206,212,152,174,120,112,144,138,136,180,128,192];
 
 export default function AudioWave({ paused = false }: { paused?: boolean }) {
   return (
     <div className={paused ? "audio-wave is-paused" : "audio-wave"} aria-hidden="true">
-      {BARS.map(([alpha, height], i) => (
+      {HEIGHTS.map((height, i) => (
         <span
           key={i}
           className="audio-wave-bar"
           style={
             {
               height: `${height}px`,
-              background: `rgba(255, 255, 255, ${(alpha / 255).toFixed(3)})`,
-              "--i": i,
               "--dur": `${1.6 + ((i * 37) % 11) / 10}s`,
               "--delay": `${-((i * 53) % 17) / 10}s`,
-              "--low": (0.45 + ((i * 29) % 7) / 20).toFixed(2),
+              "--low": (0.6 + ((i * 29) % 7) / 25).toFixed(2),
             } as React.CSSProperties
           }
         />
