@@ -144,39 +144,16 @@ async function copyPageLink() {
   area.remove();
 }
 
-const APP_ICON_GROOVES = [
-  { left: 23.33, top: 38.4, height: 19.2 },
-  { left: 37.15, top: 30.72, height: 34.56 },
-  { left: 50.98, top: 23.04, height: 49.92 },
-  { left: 64.8, top: 33.6, height: 28.8 },
-] as const;
-
 function AppIcon({ size }: { size: number }) {
-  const scale = size / 96;
   return (
-    <div
-      className="app-icon"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: 21.475 * scale,
-      }}
-      aria-hidden="true"
-    >
-      {APP_ICON_GROOVES.map((groove) => (
-        <span
-          key={groove.left}
-          className="app-icon-groove"
-          style={{
-            left: groove.left * scale,
-            top: groove.top * scale,
-            width: 7.872 * scale,
-            height: groove.height * scale,
-            borderRadius: 3.936 * scale,
-          }}
-        />
-      ))}
-    </div>
+    <img
+      className="app-icon-img"
+      src="/assets/aircast-app-icon.png"
+      width={size}
+      height={size}
+      alt="AirCast app icon"
+      draggable={false}
+    />
   );
 }
 
@@ -207,6 +184,16 @@ function FolderGlyph() {
     <span className="folder-glyph" aria-hidden="true">
       <span className="folder-tab" />
       <span className="folder-body" />
+    </span>
+  );
+}
+
+function DmgGlyph() {
+  return (
+    <span className="dmg-glyph" aria-hidden="true">
+      <span className="dmg-body" />
+      <span className="dmg-slot" />
+      <span className="dmg-led" />
     </span>
   );
 }
@@ -244,7 +231,7 @@ function DesktopIcon({
         }
       }}
     >
-      <span className={id === "dmg" ? "icon-tile is-dmg" : "icon-tile"}>{children}</span>
+      <span className="icon-tile">{children}</span>
       <span className="icon-label">{label}</span>
     </button>
   );
@@ -721,7 +708,7 @@ export default function App() {
           onSelect={setSelectedIcon}
           onOpen={openIcon}
         >
-          <img src="/assets/cef1481d3844a11a.svg" width={68} height={68} alt="" />
+          <DmgGlyph />
         </DesktopIcon>
       </div>
 
