@@ -9,12 +9,13 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
+import { ContextMenu, type ContextMenuAction } from "./ContextMenu";
 import { Dropdown } from "./Dropdown";
 import { GlassIcon } from "./GlassIcon";
 import { FeaturesContent, PrivacyContent, SupportContent } from "./InfoWindows";
 import { triggerDownload } from "./config";
 
-type WindowId = "readme" | "features" | "privacy" | "support" | "install";
+type WindowId = "readme" | "features" | "privacy" | "support" | "install" | "folder";
 type IconId = "readme" | "features" | "privacy" | "support" | "dmg";
 type SheetId = "readme" | "features" | "privacy" | "support";
 
@@ -26,8 +27,19 @@ type WindowState = {
   z: number;
 };
 
+type SpawnedFolder = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+};
+
 const MENU_HEIGHT = 28;
 const WINDOW_MARGIN = 24;
+const MAX_FOLDERS = 10;
+const FOLDER_ICON_WIDTH = 96;
+const FOLDER_ICON_HEIGHT = 92;
+const FOLDER_MARGIN = 12;
 
 const WINDOW_FALLBACK_HEIGHT: Record<WindowId, number> = {
   readme: 400,
@@ -35,7 +47,24 @@ const WINDOW_FALLBACK_HEIGHT: Record<WindowId, number> = {
   privacy: 560,
   support: 430,
   install: 330,
+  folder: 330,
 };
+
+function clampFolderPosition(
+  x: number,
+  y: number,
+  viewportWidth: number,
+  viewportHeight: number,
+) {
+  const minX = FOLDER_MARGIN;
+  const maxX = Math.max(minX, viewportWidth - FOLDER_ICON_WIDTH - FOLDER_MARGIN);
+  const minY = MENU_HEIGHT + FOLDER_MARGIN;
+  const maxY = Math.max(minY, viewportHeight - FOLDER_ICON_HEIGHT - FOLDER_MARGIN);
+  return {
+    x: Math.round(Math.min(maxX, Math.max(minX, x))),
+    y: Math.round(Math.min(maxY, Math.max(minY, y))),
+  };
+}
 
 function clampWindowPosition(
   x: number,
@@ -73,6 +102,17 @@ function openingPosition(
     );
   }
 
+  if (id === "folder") {
+    return clampWindowPosition(
+      (viewportWidth - width) / 2,
+      Math.max(MENU_HEIGHT + 80, (viewportHeight - height) / 2 - 48),
+      width,
+      height,
+      viewportWidth,
+      viewportHeight,
+    );
+  }
+
   const meta = WINDOW_META[id];
   return clampWindowPosition(
     meta.x,
@@ -92,6 +132,7 @@ const WINDOW_META: Record<
   privacy: { title: "Privacy", width: 480, x: 250, y: 156 },
   support: { title: "Support", width: 480, x: 280, y: 192 },
   install: { title: "AirCast", width: 520, x: 330, y: 600 },
+  folder: { title: "untitled folder", width: 460, x: 490, y: 180 },
 };
 
 function formatClock(date: Date) {
@@ -291,13 +332,18 @@ export default function App() {
   const mobile = useMediaQuery("(max-width: 899px)");
   const [clock, setClock] = useState(() => formatClock(new Date()));
   const [dropdownOpen, setDropdownOpen] = useState(true);
-  const [selectedIcon, setSelectedIcon] = useState<IconId>("readme");
+  const [selectedIcon, setSelectedIcon] = useState<string>("readme");
+  const [folders, setFolders] = useState<SpawnedFolder[]>([]);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
+  const [menuCopied, setMenuCopied] = useState(false);
+  const menuCopyTimer = useRef<number | null>(null);
   const [windows, setWindows] = useState<WindowState[]>([
     { id: "readme", open: true, x: 190, y: 84, z: 20 },
     { id: "features", open: false, x: 220, y: 120, z: 20 },
     { id: "privacy", open: false, x: 250, y: 156, z: 20 },
     { id: "support", open: false, x: 280, y: 192, z: 20 },
     { id: "install", open: false, x: 330, y: 600, z: 20 },
+    { id: "folder", open: false, x: 490, y: 180, z: 20 },
   ]);
   const zTop = useRef(21);
   const [installPlay, setInstallPlay] = useState(0);
@@ -331,6 +377,7 @@ export default function App() {
         if (sheet) setSheet(null);
         return;
       }
+      if (contextMenu) return;
       const front = [...windows].filter((item) => item.open).sort((a, b) => b.z - a.z)[0];
       if (front) closeWindow(front.id);
     };
@@ -482,6 +529,86 @@ export default function App() {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
+  const closeContextMenu = () => {
+    if (menuCopyTimer.current !== null) {
+      window.clearTimeout(menuCopyTimer.current);
+      menuCopyTimer.current = null;
+    }
+    setMenuCopied(false);
+    setContextMenu(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (menuCopyTimer.current !== null) {
+        window.clearTimeout(menuCopyTimer.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (mobile || folders.length === 0) return;
+    const onResize = () => {
+      setFolders((prev) =>
+        prev.map((folder) => {
+          const next = clampFolderPosition(
+            folder.x,
+            folder.y,
+            window.innerWidth,
+            window.innerHeight,
+          );
+          if (next.x === folder.x && next.y === folder.y) return folder;
+          return { ...folder, x: next.x, y: next.y };
+        }),
+      );
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [mobile, folders.length]);
+
+  const handleContextMenuAction = (action: ContextMenuAction) => {
+    if (action === "download") {
+      closeContextMenu();
+      handleDownload();
+      return;
+    }
+
+    if (action === "new-folder") {
+      if (contextMenu && folders.length < MAX_FOLDERS) {
+        const nextNum = folders.length + 1;
+        const label = nextNum === 1 ? "untitled folder" : "untitled folder " + nextNum;
+        const pos = clampFolderPosition(
+          contextMenu.x - FOLDER_ICON_WIDTH / 2,
+          contextMenu.y - 32,
+          window.innerWidth,
+          window.innerHeight,
+        );
+        const id = "folder-" + nextNum;
+        setFolders((prev) => [...prev, { id, label, x: pos.x, y: pos.y }]);
+        setSelectedIcon(id);
+      }
+      closeContextMenu();
+      return;
+    }
+
+    if (action === "copy-link") {
+      void copyPageLink();
+      setMenuCopied(true);
+      if (menuCopyTimer.current !== null) {
+        window.clearTimeout(menuCopyTimer.current);
+      }
+      menuCopyTimer.current = window.setTimeout(() => {
+        menuCopyTimer.current = null;
+        setMenuCopied(false);
+        setContextMenu(null);
+      }, 1000);
+      return;
+    }
+
+    closeContextMenu();
+    openWindow(action);
+  };
+
   if (mobile) {
     return (
       <div className="page mobile-page">
@@ -605,7 +732,23 @@ export default function App() {
   }
 
   return (
-    <div className="page desktop-page">
+    <div
+      className="page desktop-page"
+      onContextMenu={(event) => {
+        const target = event.target as HTMLElement | null;
+        if (!target) return;
+        if (target.closest(".desktop-window, .dropdown-anchor, .menubar")) {
+          return;
+        }
+        event.preventDefault();
+        if (menuCopyTimer.current !== null) {
+          window.clearTimeout(menuCopyTimer.current);
+          menuCopyTimer.current = null;
+        }
+        setMenuCopied(false);
+        setContextMenu({ x: event.clientX, y: event.clientY });
+      }}
+    >
       <div className="wallpaper" aria-hidden="true">
         <img src="/assets/clouds-wallpaper.webp" alt="" />
       </div>
@@ -676,6 +819,33 @@ export default function App() {
           onOpen={openIcon}
         />
       </div>
+
+      {folders.map((folder) => (
+        <button
+          key={folder.id}
+          type="button"
+          className={
+            selectedIcon === folder.id
+              ? "desktop-icon desktop-folder-icon is-selected"
+              : "desktop-icon desktop-folder-icon"
+          }
+          style={{ left: folder.x, top: folder.y }}
+          onClick={() => {
+            setSelectedIcon(folder.id);
+            openWindow("folder");
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              setSelectedIcon(folder.id);
+              openWindow("folder");
+            }
+          }}
+        >
+          <GlassIcon kind="features" size={64} />
+          <span className="icon-label">{folder.label}</span>
+        </button>
+      ))}
 
       {dropdownOpen ? (
         <div className="dropdown-anchor">
@@ -758,10 +928,40 @@ export default function App() {
                   </button>
                 </div>
               ) : null}
+
+              {item.id === "folder" ? (
+                <div className="folder-note-content">
+                  <h1>YOU FOUND IT.</h1>
+                  <div className="folder-note-body">
+                    <p>Thank you for poking around.</p>
+                    <p>
+                      I made AirCast because I wanted the music on my Mac in every room, no
+                      matter which app it was playing in. I could not find a simple way to do
+                      that, so I built one.
+                    </p>
+                    <p>
+                      Enjoy the music.
+                      <br />
+                      Andraz
+                    </p>
+                  </div>
+                </div>
+              ) : null}
             </WindowChrome>
           </section>
         );
       })}
+
+      {contextMenu ? (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          canCreateFolder={folders.length < MAX_FOLDERS}
+          copied={menuCopied}
+          onAction={handleContextMenuAction}
+          onClose={closeContextMenu}
+        />
+      ) : null}
     </div>
   );
 }

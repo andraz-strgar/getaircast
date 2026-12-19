@@ -2051,3 +2051,97 @@ p {
   border-radius: 22.37%;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
 }
+
+/* Desktop right-click context menu & New Folder easter egg */
+.desktop-folder-icon {
+  position: absolute;
+  z-index: 8;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 9200;
+  width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  outline: none;
+  user-select: none;
+}
+
+.context-menu-item {
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: normal;
+  color: rgba(255, 255, 255, 0.95);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 100ms ease;
+}
+
+.context-menu-item:hover,
+.context-menu-item.is-active,
+.context-menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+.context-menu-item.is-disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.context-menu-item.is-disabled:hover,
+.context-menu-item.is-disabled.is-active {
+  background: transparent;
+}
+
+.context-menu-separator {
+  width: 100%;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.context-menu-separator span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.folder-note-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 32px 32px;
+}
+
+.folder-note-content h1 {
+  font-family: Anton, sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 0.96;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.folder-note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 23px;
+  color: var(--text-soft);
+}
