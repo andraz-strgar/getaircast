@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6fa" />
+    <title>How to Cast Audio from a MacBook to Multiple AirPlay Speakers | AirCast</title>
+    <meta name="description" content="Step-by-step guide to casting MacBook system audio to multiple AirPlay and AirPlay 2 speakers (HomePod, Sonos, AirPort Express, B&O) plus your MacBook speakers simultaneously in sync with AirCast." />
+    <link rel="canonical" href="https://getaircast.com/guides/cast-macbook-audio-to-multiple-speakers/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AirCast" />
+    <meta property="og:url" content="https://getaircast.com/guides/cast-macbook-audio-to-multiple-speakers/" />
+    <meta property="og:title" content="How to Cast Audio from a MacBook to Multiple AirPlay Speakers | AirCast" />
+    <meta property="og:description" content="Step-by-step guide to casting MacBook system audio to multiple AirPlay and AirPlay 2 speakers (HomePod, Sonos, AirPort Express, B&O) plus your MacBook speakers simultaneously in sync with AirCast." />
+    <meta property="og:image" content="https://getaircast.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Cast Audio from a MacBook to Multiple AirPlay Speakers | AirCast" />
+    <meta name="twitter:description" content="Step-by-step guide to casting MacBook system audio to multiple AirPlay and AirPlay 2 speakers (HomePod, Sonos, AirPort Express, B&O) plus your MacBook speakers simultaneously in sync with AirCast." />
+    <meta name="twitter:image" content="https://getaircast.com/og-image.png" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/guides/guides.css" />
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Cast Audio from a MacBook to Multiple AirPlay Speakers",
+    "description": "Use AirCast to stream macOS system audio from your MacBook to multiple AirPlay and AirPlay 2 speakers plus your MacBook speakers simultaneously in sync.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Download and open AirCast",
+        "text": "Download AirCast.dmg for free, drag AirCast into your Applications folder, and launch it so it appears in your macOS menu bar."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Allow System Audio Recording and Local Network access",
+        "text": "When prompted by macOS, grant System Audio Recording (used locally via CoreAudio Process Tap for audio only) and Local Network permission so AirCast can discover AirPlay speakers on your Wi-Fi."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Toggle your AirPlay speakers and This Mac",
+        "text": "Click the AirCast menu bar icon and switch on as many AirPlay / AirPlay 2 speakers as you want—alongside This Mac if you also want your MacBook speakers playing in sync."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Adjust room volumes, Keep in Sync, and Equalizer",
+        "text": "Use individual per-speaker sliders or Master Volume synced with macOS volume keys, keep Keep in Sync enabled for aligned playback, and optionally shape sound with the 3-band Equalizer, Volume levelling, or Night mode."
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why can't macOS cast system audio to multiple AirPlay speakers natively?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "macOS lets Apple Music stream to multiple AirPlay 2 speakers, but the system-wide Sound menu in Control Center only lets you select one AirPlay output device at a time. AirCast captures system audio locally using macOS CoreAudio Process Tap and streams it to multiple AirPlay speakers simultaneously."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I play on my MacBook speakers and AirPlay speakers at the same time?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AirCast lets you keep This Mac enabled alongside one or more AirPlay or AirPlay 2 speakers so they all play together in sync."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What Macs and speakers work with AirCast?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "AirCast is a free native macOS menu bar app for Apple Silicon Macs (M1 and newer) running macOS 14.2 or later. It works with AirPlay and AirPlay 2 speakers on the same Wi-Fi network, including HomePod, Sonos, AirPort Express, Bang & Olufsen, Apple TV, and AirPlay-compatible receivers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does AirCast send my audio to the cloud or record my screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AirCast processes and streams audio 100% locally over your own Wi-Fi network with no accounts, no cloud relay, and no analytics. macOS labels the permission Screen & System Audio Recording, but AirCast uses CoreAudio Process Tap for audio only and never captures your screen."
+        }
+      }
+    ]
+  }
+]
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <img src="/assets/aircast-app-icon.png" width="28" height="28" alt="AirCast icon" />
+          <span>AirCast</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a class="nav-link hide-mobile" href="/">Home</a>
+          <a class="nav-link" href="/guides/">Guides</a>
+          <a class="btn-primary" href="https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg">Download for Mac</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">AirCast</a>
+        <span aria-hidden="true">/</span>
+        <a href="/guides/">Guides</a>
+        <span aria-hidden="true">/</span>
+        <span>Cast MacBook Audio to Multiple Speakers</span>
+      </nav>
+
+      <article>
+        <header class="hero">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Step-by-Step Guide</div>
+          <h1>How to Cast Audio from a MacBook to Multiple AirPlay Speakers</h1>
+          <p class="lead">
+            macOS lets you pick only one AirPlay speaker from Control Center for system audio. With <strong>AirCast</strong>, you can cast any audio playing on your MacBook to multiple AirPlay &amp; AirPlay 2 speakers—and your MacBook speakers—at the same time, in sync.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg">Download AirCast (Free)</a>
+            <span class="meta-note">Requires macOS 14.2+ on Apple Silicon (M1 or newer)</span>
+          </div>
+        </header>
+
+        <div class="article-body">
+          <section class="card">
+            <h2>Why macOS limits multi-speaker AirPlay by default</h2>
+            <p>
+              If you open <strong>Apple Music</strong> on a Mac, you can check multiple AirPlay 2 rooms at once. But the moment you switch to Spotify, YouTube in Chrome or Safari, a podcast app, or any other audio source, macOS falls back to the system Sound output menu—which only lets you select a <em>single</em> AirPlay speaker at a time and mutes your MacBook speakers when you do.
+            </p>
+            <p>
+              <strong>AirCast</strong> solves this natively from the macOS menu bar. Using Apple’s built-in <strong>System Audio Recording (CoreAudio Process Tap)</strong>, it captures whatever your Mac is playing locally and streams it over your Wi-Fi network to every speaker you switch on.
+            </p>
+          </section>
+
+          <section class="card">
+            <h2>Step-by-step: Cast to multiple speakers from your MacBook</h2>
+            <ol class="steps">
+              <li class="step">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Download and install AirCast</h3>
+                  <p>
+                    Download the free <a href="https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg">AirCast.dmg</a>, drag <strong>AirCast</strong> into your <strong>Applications</strong> folder, and open it. AirCast lives quietly in your macOS menu bar—no background audio drivers or kernel extensions required.
+                  </p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Allow System Audio Recording &amp; Local Network access</h3>
+                  <p>
+                    The first time you open AirCast, macOS asks for <strong>Local Network</strong> access (to discover AirPlay speakers on your Wi-Fi) and <strong>System Audio Recording</strong> (so AirCast can read system audio locally). AirCast never records your screen, never saves audio, and sends nothing to external servers.
+                  </p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Switch on your AirPlay speakers (and This Mac)</h3>
+                  <p>
+                    Start playing audio in any app or browser, click the <strong>AirCast</strong> icon in the menu bar, and toggle on every AirPlay or AirPlay 2 speaker you want—such as HomePod, Sonos, AirPort Express, Bang &amp; Olufsen, or an AirPlay receiver. Leave <strong>This Mac</strong> enabled too if you want your MacBook speakers playing alongside your rooms.
+                  </p>
+                </div>
+              </li>
+              <li class="step">
+                <span class="step-num">4</span>
+                <div>
+                  <h3>Fine-tune room volume, sync, and Equalizer</h3>
+                  <p>
+                    Drag each speaker’s individual volume slider to balance different rooms, or use <strong>Master Volume</strong> (synced with your Mac’s volume keys) to raise and lower the whole house together. Keep <strong>Keep in Sync</strong> on so your MacBook and AirPlay rooms stay aligned, and open the built-in <strong>3-band Equalizer</strong> (with presets, <strong>Volume levelling</strong>, and <strong>Night mode</strong>) whenever you want to shape the sound.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card">
+            <h2>Handy controls built into AirCast</h2>
+            <ul>
+              <li><strong>Safe connect volume:</strong> Prevents a newly connected speaker from blasting at unexpected volume.</li>
+              <li><strong>Turn All Off:</strong> Disconnect every AirPlay speaker in one click when you’re done listening.</li>
+              <li><strong>Master Volume &amp; macOS volume sync:</strong> Control every active speaker smoothly using your MacBook’s keyboard volume keys.</li>
+              <li><strong>100% local over Wi-Fi:</strong> No accounts, no cloud relay, and no analytics or tracking.</li>
+            </ul>
+          </section>
+
+          <section class="card">
+            <h2>Frequently asked questions</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <h3>Can I play on my MacBook speakers and AirPlay speakers at the same time?</h3>
+                <p>Yes. Leave <strong>This Mac</strong> toggled on alongside your AirPlay speakers, with <strong>Keep in Sync</strong> enabled, so your MacBook and external speakers stay aligned.</p>
+              </div>
+              <div class="faq-item">
+                <h3>Which AirPlay speakers work with AirCast?</h3>
+                <p>AirCast works with AirPlay and AirPlay 2 speakers on the same local Wi-Fi network, including HomePod, Sonos, AirPort Express, Bang &amp; Olufsen, Apple TV, and AirPlay-compatible audio receivers.</p>
+              </div>
+              <div class="faq-item">
+                <h3>What macOS version do I need?</h3>
+                <p>AirCast requires <strong>macOS 14.2 or later</strong> on an <strong>Apple Silicon Mac</strong> (M1, M2, M3, M4, or newer).</p>
+              </div>
+              <div class="faq-item">
+                <h3>What if a speaker doesn’t appear?</h3>
+                <p>Confirm your MacBook and speaker are on the same Wi-Fi network and that AirCast is enabled under <strong>System Settings → Privacy &amp; Security → Local Network</strong>.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="cta-banner">
+            <div>
+              <h2>Ready to play on every speaker in the house?</h2>
+              <p>Download AirCast for free and stream your MacBook audio to multiple AirPlay speakers in sync.</p>
+            </div>
+            <a class="btn-primary" href="https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg">Download AirCast.dmg</a>
+          </section>
+
+          <section class="guide-grid" aria-label="Related guides">
+            <a class="guide-card" href="/guides/stream-spotify-youtube-to-multiple-airplay-speakers/">
+              <div>
+                <h3>Stream Spotify, Chrome, or YouTube to Multiple AirPlay Speakers</h3>
+                <p>Play browser tabs, playlists, and podcasts across every room from your Mac.</p>
+              </div>
+              <span class="guide-cta">Read guide →</span>
+            </a>
+            <a class="guide-card" href="/guides/free-airfoil-alternative-macos/">
+              <div>
+                <h3>Free Airfoil Alternative for macOS</h3>
+                <p>See what AirCast includes for free as a lightweight native macOS menu bar app.</p>
+              </div>
+              <span class="guide-cta">Read guide →</span>
+            </a>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>AirCast — Free native macOS menu bar app (macOS 14.2+, Apple Silicon)</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/">Home</a>
+          <a href="/guides/">All Guides</a>
+          <a href="/guides/cast-macbook-audio-to-multiple-speakers/">Multi-Speaker Setup</a>
+          <a href="/guides/stream-spotify-youtube-to-multiple-airplay-speakers/">Spotify &amp; YouTube</a>
+          <a href="/guides/free-airfoil-alternative-macos/">Airfoil Alternative</a>
+          <a href="https://github.com/andraz-strgar/getaircast/releases/latest/download/AirCast.dmg">Download DMG</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

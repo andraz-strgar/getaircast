@@ -153,7 +153,7 @@ export function SupportContent() {
           );
         })}
       </div>
-      <p className="support-note">Still stuck? Write to us and we’ll help.</p>
+      <p className="support-note">Looking for setup walkthroughs? Read our <a className="privacy-link" href="/guides/">guides</a>, or write to us if you’re still stuck.</p>
       <a className="btn btn-solid" href={`mailto:${SUPPORT_EMAIL}`}>
         Email support
       </a>
