@@ -35,7 +35,7 @@ const PRIVACY_SECTIONS = [
   },
   {
     title: "This website",
-    body: "No cookies and no trackers. Our hosting provider keeps standard server logs, such as IP addresses, for security.",
+    body: "We use Microsoft Clarity, which sets cookies, to see how visitors use this site. Our hosting provider keeps standard server logs, such as IP addresses, for security.",
   },
 ] as const;
 
